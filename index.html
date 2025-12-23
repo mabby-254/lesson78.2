@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Array Map & Sort</title>
+</head>
+<body>
+
+  <h2>Array Map and Sort Example</h2>
+
+  <p id="original"></p>
+  <p id="mapped"></p>
+  <p id="result"></p>
+
+  <button onclick="mapArray()">Map (Multiply by 2)</button>
+  <button onclick="sortAscending()">Sort Ascending</button>
+  <button onclick="sortDescending()">Sort Descending</button>
+
+  <script>
+    // Step 1: Create an array
+    let numbers = [5, 2, 9, 1, 7];
+
+    // Step 2: Empty array for mapped values
+    let mappedNumbers = [];
+
+    document.getElementById("original").innerHTML =
+      "Original Array: " + numbers.join(", ");
+
+    // Step 3: Map the array (multiply each number by 2)
+    function mapArray() {
+      mappedNumbers = numbers.map(function(num) {
+        return num * 2;
+      });
+
+      document.getElementById("mapped").innerHTML =
+        "Mapped Array (×2): " + mappedNumbers.join(", ");
+
+      document.getElementById("result").innerHTML = "";
+    }
+
+    // Step 4: Sort ascending
+    function sortAscending() {
+      let asc = [...mappedNumbers].sort(function(a, b) {
+        return a - b;
+      });
+
+      document.getElementById("result").innerHTML =
+        "Ascending Order: " + asc.join(", ");
+    }
+
+    // Step 5: Sort descending
+    function sortDescending() {
+      let desc = [...mappedNumbers].sort(function(a, b) {
+        return b - a;
+      });
+
+      document.getElementById("result").innerHTML =
+        "Descending Order: " + desc.join(", ");
+    }
+  </script>
+</body>
+</html>
